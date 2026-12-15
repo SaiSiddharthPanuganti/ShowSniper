@@ -49,7 +49,8 @@ class WatchService : Service() {
 
     private fun check() {
         for (w in Store.load(this).filter { it.enabled && it.id !in fired }) {
-            val html = fetch(w.url) ?: run { Bus.log("Fetch failed: ${w.movie}"); continue }
+            val html = fetch(w.url)
+            if (html == null) { Bus.log("Fetch failed: ${w.movie}"); continue }
             val l = html.lowercase()
             val theatreHit = w.theatres.firstOrNull { l.contains(it.lowercase()) } ?: continue
             if (w.formats.isNotEmpty() && w.formats.none { l.contains(it.lowercase()) }) continue

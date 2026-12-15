@@ -65,7 +65,7 @@ class Automator : AccessibilityService() {
         val hi = if (w.rowTo.isBlank()) 999 else rowIdx(w.rowTo.uppercase())
         val rows = seats.groupBy { it.row }.filter { rowIdx(it.key) in lo..hi }
         val target = if (w.rowFrom.isNotBlank() && w.rowTo.isNotBlank()) (lo + hi) / 2.0
-                     else rows.keys.map(::rowIdx).sorted().let { it.getOrElse(it.size * 2 / 3) { 0 } }.toDouble()
+                     else rows.keys.map { rowIdx(it) }.sorted().let { it.getOrElse(it.size * 2 / 3) { 0 } }.toDouble()
         var best: List<Seat>? = null; var bestCost = Double.MAX_VALUE
         for ((r, list) in rows) {
             val s = list.sortedBy { it.num }; val center = s[s.size / 2].num.toDouble()

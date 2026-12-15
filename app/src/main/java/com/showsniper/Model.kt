@@ -41,5 +41,5 @@ object Bus {
     @Volatile var kill = false
     @Volatile var running = false
     val log = mutableStateListOf<String>()
-    fun log(m: String) { log.add(0, m); while (log.size > 80) log.removeLast() }
+    fun log(m: String) { log.add(0, m); while (log.size > 80) log.removeAt(log.lastIndex) }
 }

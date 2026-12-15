@@ -21,6 +21,9 @@ class MainActivity : ComponentActivity() {
         setContent { MaterialTheme { Screen() } }
     }
 
+    @Composable fun tf(v: String, l: String, set: (String) -> Unit) =
+        OutlinedTextField(v, set, label = { Text(l) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+
     @Composable fun Screen() {
         var watches by remember { mutableStateOf(Store.load(this)) }
         var movie by remember { mutableStateOf("") }; var url by remember { mutableStateOf("") }
@@ -28,8 +31,6 @@ class MainActivity : ComponentActivity() {
         var lg by remember { mutableStateOf("") }; var n by remember { mutableStateOf("2") }
         var r1 by remember { mutableStateOf("") }; var r2 by remember { mutableStateOf("") }
         var dry by remember { mutableStateOf(Bus.dryRun) }; var running by remember { mutableStateOf(Bus.running) }
-        fun tf(v: String, l: String, set: (String) -> Unit) =
-            OutlinedTextField(v, set, label = { Text(l) }, singleLine = true, modifier = Modifier.fillMaxWidth())
 
         LazyColumn(Modifier.padding(16.dp).statusBarsPadding(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item { Text("ShowSniper", style = MaterialTheme.typography.headlineMedium) }
